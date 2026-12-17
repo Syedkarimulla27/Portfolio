@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syed Sha Karimulla | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link href="styles.css" rel="stylesheet">
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.26.4/babel.min.js"></script>
+<script src="data.js"></script>
+<script type="text/babel">
+const { useEffect, useRef, useState } = React;
+
+const Tags = ({ items }) => <ul className="tags">{items.map(t => <li key={t}>{t}</li>)}</ul>;
+const Section = ({ id, title, children }) => <section id={id}><h2>{title}</h2>{children}</section>;
+const Thumb = ({ src, alt, open }) => (
+  <button className="thumb" onClick={() => open({ src, alt })} aria-label={`Enlarge ${alt}`}>
+    <img src={src} alt={alt} />
+  </button>
+);
+
+const education = [
+  ['🌳', 'B.Tech in Computer Science', 'PSCMR College of Engineering & Technology', 'CGPA 7.58/10'],
+  ['🌿', 'Diploma in Mechanical Engineering', 'PSCMR College of Engineering & Technology', '71%'],
+  ['🌱', 'SSC', 'Akshara School', '98%']
+];
+
+function App() {
+  const [shown, setShown] = useState(null);
+  const dialog = useRef(null);
+
+  useEffect(() => { if (shown) dialog.current.showModal(); }, [shown]);
+
+  return (
+    <>
+      <header className="hero">
+        <h1>Syed Sha Karimulla</h1>
+        <p>I turn ideas into useful web apps and AI tools. 2026 Computer Science graduate, ready to grow with a great team.</p>
+        <div className="social">
+          <a href="https://linkedin.com/in/syedkarimulla" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="mailto:syedshakarimulla111@gmail.com">Email</a>
+          <a href="https://github.com/Syedkarimulla27" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+          <path className="back" d="M0 70 Q250 0 520 60 T1200 40 V120 H0Z" />
+          <path className="front" d="M0 100 Q300 40 650 90 T1200 80 V120 H0Z" />
+        </svg>
+      </header>
+      <nav>
+        {['Projects', 'Internships', 'Certifications', 'Skills', 'Education'].map(n => <a key={n} href={`#${n.toLowerCase()}`}>{n}</a>)}
+      </nav>
+
+      <main>
+          <Section id="projects" title="Projects">
+            {projects.map(p => (
+              <article className="card project" key={p.title}>
+                <div><h3>{p.title}</h3><small>{p.date}</small><Tags items={p.tech} /></div>
+                <div>
+                  <p>{p.text}</p>
+                  <div className="actions">
+                    <a className="btn" href={p.link} target="_blank" rel="noreferrer">View code</a>
+                    {p.paper && <button className="btn outline" onClick={() => setShown({ src: p.paper, alt: 'Paper publication certificate' })}>Paper published</button>}
+                  </div>
+                </div>
+              </article>))}
+          </Section>
+          <Section id="internships" title="Internships">
+            <div className="grid">{interns.map(i => (
+              <article className="card" key={i.org}>
+                <Thumb src={i.image} alt={`${i.org} certificate`} open={setShown} />
+                <h3>{i.role}</h3><small>{i.org}, {i.date}</small><p>{i.text}</p>
+              </article>))}
+            </div>
+          </Section>
+          <Section id="certifications" title="Certifications">
+            <div className="grid">{certs.map(c => (
+              <article className="card" key={c.title}>
+                <Thumb src={c.image} alt={`${c.title} certificate`} open={setShown} />
+                <h3>{c.title}</h3><small>{c.issuer}, {c.date}</small>
+              </article>))}
+            </div>
+          </Section>
+          <Section id="skills" title="Technical skills">
+            <div className="grid">{skills.map(s => <article className="card" key={s.group}><h3>{s.group}</h3><Tags items={s.items} /></article>)}</div>
+          </Section>
+        <Section id="education" title="Education">
+          <div className="grid">{education.map(([icon, title, place, score]) => (
+            <article className="card school" key={title}>
+              <span aria-hidden="true">{icon}</span><h3>{title}</h3><p>{place}</p><b>{score}</b>
+            </article>))}
+          </div>
+        </Section>
+      </main>
+
+      <footer>
+        <h2>Let’s work together</h2>
+        <div>
+          <a href="mailto:syedshakarimulla111@gmail.com">syedshakarimulla111@gmail.com</a>
+          <a href="tel:+919347517886">+91 93475 17886</a>
+          <a href="https://linkedin.com/in/syedkarimulla" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://github.com/Syedkarimulla27" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </footer>
+
+      <dialog ref={dialog} onClose={() => setShown(null)}>
+        {shown && <img src={shown.src} alt={shown.alt} />}
+        <form method="dialog"><button className="btn">Close</button></form>
+      </dialog>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
